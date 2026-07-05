@@ -1,0 +1,7 @@
+{
+  "name": "pixel-chase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pac-Man style 8-bit maze arcade game (HTML5 Canvas + Vanilla JS)"
+}

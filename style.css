@@ -1,0 +1,219 @@
+/* Pixel Chase — 네온톤 8비트 스타일 */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0a0a0f;
+  --yellow: #ffe14d;
+  --blue: #5da8ff;
+  --navy: #1e3a8a;
+  --red: #ff4d4d;
+  --grey: #8a8a99;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg);
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  color: #fff;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-wrap {
+  position: relative;
+  width: min(94vw, 88vh * 0.933);
+  aspect-ratio: 336 / 360;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 2px solid var(--navy);
+  border-radius: 4px;
+  box-shadow: 0 0 24px rgba(30, 58, 138, 0.55);
+}
+
+#mute,
+#pausebtn {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  background: rgba(10, 10, 15, 0.7);
+  border: 1px solid var(--navy);
+  border-radius: 4px;
+  font-size: 16px;
+  padding: 4px 7px;
+  cursor: pointer;
+  z-index: 20;
+}
+
+#pausebtn {
+  right: 46px;
+  display: none;
+  color: var(--blue);
+  min-width: 32px;
+}
+
+/* ── 오버레이 화면 공통 ── */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgba(10, 10, 15, 0.92);
+  text-align: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.screen.visible {
+  display: flex;
+}
+
+.title {
+  color: var(--yellow);
+  font-size: clamp(20px, 6.5vmin, 34px);
+  letter-spacing: 0.18em;
+  text-shadow: 0 0 14px rgba(255, 225, 77, 0.5);
+}
+
+.subtitle {
+  color: var(--blue);
+  font-size: clamp(9px, 2.4vmin, 13px);
+  letter-spacing: 0.3em;
+}
+
+#title-sprites,
+#howto-icon,
+#go-sprite {
+  image-rendering: pixelated;
+}
+
+.btn-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: clamp(10px, 2.6vmin, 14px);
+  padding: 12px 26px;
+  cursor: pointer;
+  border-radius: 4px;
+  letter-spacing: 0.1em;
+}
+
+.btn-primary {
+  background: var(--yellow);
+  color: #1a1a05;
+  border: 2px solid var(--yellow);
+  box-shadow: 0 0 14px rgba(255, 225, 77, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--blue);
+  border: 2px solid var(--blue);
+}
+
+.btn-skip {
+  background: transparent;
+  color: var(--grey);
+  border: none;
+  font-size: 10px;
+  text-decoration: underline;
+}
+
+.high-score {
+  color: var(--grey);
+  font-size: clamp(8px, 2vmin, 11px);
+  letter-spacing: 0.1em;
+}
+
+/* ── 튜토리얼 ── */
+.howto-title {
+  color: var(--yellow);
+  font-size: clamp(11px, 3vmin, 15px);
+  line-height: 1.6;
+}
+
+.howto-body {
+  color: #d5d9ee;
+  font-size: clamp(9px, 2.4vmin, 12px);
+  line-height: 1.9;
+  max-width: 30em;
+  word-break: keep-all;
+}
+
+/* ── 게임 오버 / 올클리어 ── */
+.gameover-title {
+  color: var(--red);
+  font-size: clamp(18px, 5.5vmin, 28px);
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 14px rgba(255, 77, 77, 0.5);
+}
+
+.allclear-title {
+  color: var(--yellow);
+  font-size: clamp(18px, 5.5vmin, 28px);
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 14px rgba(255, 225, 77, 0.55);
+}
+
+.pause-title {
+  color: var(--blue);
+  font-size: clamp(16px, 5vmin, 24px);
+  letter-spacing: 0.14em;
+}
+
+.score-label {
+  color: var(--grey);
+  font-size: clamp(8px, 2vmin, 11px);
+  letter-spacing: 0.2em;
+}
+
+.score-big {
+  color: var(--yellow);
+  font-size: clamp(22px, 7vmin, 36px);
+}
+
+.new-record {
+  color: var(--blue);
+  font-size: clamp(10px, 2.6vmin, 13px);
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}

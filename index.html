@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pixel Chase</title>
+  <meta name="description" content="8비트 픽셀 아트 팩맨 스타일 미로 탈출 아케이드 게임" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game"></canvas>
+    <button id="mute" aria-label="음소거 토글">🔊</button>
+    <button id="pausebtn" aria-label="일시정지">⏸</button>
+
+    <!-- 타이틀 화면 -->
+    <div id="screen-title" class="screen visible">
+      <h1 class="title">PIXEL CHASE</h1>
+      <p class="subtitle">STAGE 1-5</p>
+      <canvas id="title-sprites" width="180" height="30"></canvas>
+      <div class="btn-col">
+        <button id="btn-start" class="btn btn-primary">START</button>
+        <button id="btn-howto" class="btn btn-ghost">HOW TO PLAY</button>
+      </div>
+      <p id="title-high" class="high-score">HIGH SCORE 0</p>
+    </div>
+
+    <!-- 튜토리얼 오버레이 -->
+    <div id="screen-howto" class="screen">
+      <h2 id="howto-title" class="howto-title">튜토리얼 1/5 — 이동</h2>
+      <canvas id="howto-icon" width="160" height="40"></canvas>
+      <p id="howto-body" class="howto-body"></p>
+      <div class="btn-row">
+        <button id="btn-howto-prev" class="btn btn-ghost">◀ 이전</button>
+        <button id="btn-howto-next" class="btn btn-primary">다음 ▶</button>
+      </div>
+      <button id="btn-howto-skip" class="btn btn-skip">건너뛰기</button>
+    </div>
+
+    <!-- 게임 오버 화면 -->
+    <div id="screen-gameover" class="screen">
+      <canvas id="go-sprite" width="40" height="32"></canvas>
+      <h2 class="gameover-title">GAME OVER</h2>
+      <p class="score-label">SCORE</p>
+      <p id="go-score" class="score-big">0</p>
+      <p id="go-new" class="new-record">NEW HIGH SCORE!</p>
+      <div class="btn-row">
+        <button id="btn-retry" class="btn btn-primary">RETRY</button>
+        <button id="btn-go-home" class="btn btn-ghost">홈으로</button>
+      </div>
+    </div>
+
+    <!-- 올클리어 화면 -->
+    <div id="screen-allclear" class="screen">
+      <h2 class="allclear-title">ALL CLEAR!</h2>
+      <p class="score-label">FINAL SCORE</p>
+      <p id="ac-score" class="score-big">0</p>
+      <p id="ac-new" class="new-record">NEW HIGH SCORE!</p>
+      <p class="high-score">HIGH SCORE <span id="ac-high">0</span></p>
+      <div class="btn-row">
+        <button id="btn-restart" class="btn btn-primary">다시 시작</button>
+        <button id="btn-ac-home" class="btn btn-ghost">홈으로</button>
+      </div>
+    </div>
+
+    <!-- 일시정지 -->
+    <div id="screen-pause" class="screen">
+      <h2 class="pause-title">PAUSED</h2>
+      <p class="howto-body">P 또는 ESC 키로도 재개할 수 있습니다</p>
+      <div class="btn-row">
+        <button id="btn-resume" class="btn btn-primary">계속하기</button>
+        <button id="btn-pause-home" class="btn btn-ghost">홈으로</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
